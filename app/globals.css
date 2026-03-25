@@ -7,52 +7,51 @@
 @layer base {
   :root {
     /* ====== THEME COLORS (dynamic - set from JS) ====== */
-    --theme-primary: 139, 92, 246;
-    --theme-primary-light: 167, 139, 250;
-    --theme-primary-dark: 109, 40, 217;
-    --theme-secondary: 34, 211, 238;
-    --theme-bg-main: 9, 9, 11;
-    --theme-bg-card: 18, 18, 31;
-    --theme-bg-input: 10, 10, 21;
-    --theme-bg-hover: 26, 26, 46;
+    --theme-primary: 20, 231, 166;      /* logo green */
+    --theme-primary-light: 56, 244, 192;
+    --theme-primary-dark: 8, 188, 133;
+    --theme-secondary: 28, 219, 218;    /* logo cyan */
+    --theme-bg-main: 4, 9, 15;
+    --theme-bg-card: 9, 18, 30;
+    --theme-bg-input: 7, 14, 25;
+    --theme-bg-hover: 14, 25, 40;
 
     /* Shadcn variables */
-    --background: 240 15% 4%;
+    --background: 210 45% 4%;
     --foreground: 210 40% 98%;
-    --card: 240 15% 8%;
+    --card: 210 38% 10%;
     --card-foreground: 210 40% 98%;
-    --popover: 240 15% 8%;
+    --popover: 210 38% 10%;
     --popover-foreground: 210 40% 98%;
-    --primary: 263 70% 50%;
+    --primary: 162 84% 49%;
     --primary-foreground: 210 40% 98%;
-    --secondary: 240 10% 14%;
+    --secondary: 204 33% 18%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 240 10% 14%;
+    --muted: 205 30% 14%;
     --muted-foreground: 215 20% 65%;
-    --accent: 187 96% 42%;
+    --accent: 180 77% 49%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
-    --border: 240 10% 18%;
-    --input: 240 10% 18%;
-    --ring: 263 70% 50%;
+    --border: 197 45% 19%;
+    --input: 197 45% 19%;
+    --ring: 162 84% 49%;
     --radius: 0.75rem;
-    --chart-1: 263 70% 50%;
-    --chart-2: 187 96% 42%;
+    --chart-1: 162 84% 49%;
+    --chart-2: 180 77% 49%;
     --chart-3: 142 76% 36%;
     --chart-4: 38 92% 50%;
     --chart-5: 0 84% 60%;
     --sidebar-background: 240 15% 6%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 263 70% 50%;
+    --sidebar-primary: 162 84% 49%;
     --sidebar-primary-foreground: 210 40% 98%;
     --sidebar-accent: 240 10% 14%;
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 240 10% 18%;
-    --sidebar-ring: 263 70% 50%;
+    --sidebar-ring: 162 84% 49%;
   }
 
-  * { @apply border-border; }
   body { @apply bg-background text-foreground; font-family: 'Cairo', sans-serif; }
 }
 
@@ -172,5 +171,8 @@
 .animate-shimmer { background: linear-gradient(90deg, transparent, rgb(var(--theme-primary) / 0.1), transparent); background-size: 200% 100%; animation: shimmer 2s infinite; }
 .animate-slide-up { animation: slideUp 0.5s ease-out; }
 .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+.product-glow { box-shadow: 0 0 0 1px rgb(var(--theme-primary) / 0.12), 0 18px 40px -22px rgb(var(--theme-primary) / 0.55); }
+.product-glow:hover { box-shadow: 0 0 0 1px rgb(var(--theme-primary) / 0.35), 0 24px 55px -24px rgb(var(--theme-primary) / 0.8), 0 0 35px rgb(var(--theme-secondary) / 0.24); }
+.contact-chip { background: linear-gradient(135deg, rgb(var(--theme-bg-card) / 0.92), rgb(var(--theme-bg-hover) / 0.8)); border: 1px solid rgb(var(--theme-primary) / 0.18); }
 
 html { scroll-behavior: smooth; }
