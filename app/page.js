@@ -103,7 +103,7 @@ function SearchBar({ onSearch, className = "" }) {
   };
   
   return (
-    <div className={`flex items-center bg-[#1a1a2e] rounded-lg border border-purple-500/20 px-3 py-1.5 ${className}`}>
+    <div className={`flex items-center liquid-glass rounded-lg border border-transparent px-3 py-1.5 ${className}`}>
       <Search className="w-4 h-4 text-gray-400 ml-2" />
       <input 
         type="text" 
@@ -217,7 +217,7 @@ function ReviewsCarousel({ reviews }) {
 function ProductCard({ product, onView, onAddToCart, formatPrice }) {
   const fp = product.discount > 0 ? product.price * (1 - product.discount / 100) : product.price;
   return (
-    <Card className="group product-glow bg-[#12121f] border border-purple-500/10 hover:border-purple-500/40 transition-all duration-500 overflow-hidden cursor-pointer animate-fade-in" onClick={() => onView(product.id)}>
+    <Card className="group product-glow bg-[#12121f] border border-transparent hover:border-transparent transition-all duration-500 overflow-hidden cursor-pointer animate-fade-in" onClick={() => onView(product.id)}>
       <div className="relative overflow-hidden h-48">
         {product.image ? <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
         : <div className="w-full h-full bg-gradient-to-br from-purple-900/40 to-cyan-900/40 flex items-center justify-center"><Gamepad2 className="w-12 h-12 text-purple-400/50" /></div>}
@@ -416,7 +416,7 @@ export default function App() {
   const Header = () => {
     const [catOpen, setCatOpen] = useState(false);
     return (
-    <header className="sticky top-0 z-50 glass-card border-b border-purple-500/20">
+    <header className="sticky top-0 z-50 liquid-glass border-b border-transparent">
       <div className="container mx-auto px-4 py-3"><div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('home')}>
           {settings.logo ? <img src={settings.logo} alt="" className="h-8 w-auto" /> : <Zap className="w-8 h-8 text-purple-400" />}
@@ -428,9 +428,9 @@ export default function App() {
               <FolderOpen className="w-4 h-4" /> الأقسام <ChevronDown className="w-3 h-3" />
             </button>
             {catOpen && categories.length > 0 && (
-              <div className="absolute top-full right-0 mt-2 w-56 bg-[#12121f] border border-purple-500/20 rounded-xl shadow-2xl shadow-purple-500/10 overflow-hidden z-50 animate-fade-in" data-testid="categories-dropdown-menu">
+              <div className="absolute top-full right-0 mt-2 w-56 liquid-glass rounded-xl shadow-2xl shadow-purple-500/10 overflow-hidden z-50 animate-fade-in" data-testid="categories-dropdown-menu">
                 {categories.map(c => (
-                  <button key={c.id} onClick={() => { navigate('category',c.id); setCatOpen(false); }} className={`w-full text-right px-4 py-3 text-sm hover:bg-purple-500/10 hover:text-purple-400 transition-colors flex items-center gap-2 border-b border-purple-500/5 last:border-0 ${page==='category'&&pageId===c.id?'text-purple-400 bg-purple-500/5':'text-gray-300'}`} data-testid={`cat-item-${c.id}`}>
+                  <button key={c.id} onClick={() => { navigate('category',c.id); setCatOpen(false); }} className={`w-full text-right px-4 py-3 text-sm hover:bg-purple-500/10 hover:text-purple-400 transition-colors flex items-center gap-2 ${page==='category'&&pageId===c.id?'text-purple-400 bg-purple-500/5':'text-gray-300'}`} data-testid={`cat-item-${c.id}`}>
                     {c.image ? <img src={c.image} alt="" className="w-6 h-6 rounded object-cover" /> : <FolderOpen className="w-4 h-4 text-purple-500/50" />}
                     {c.name}
                   </button>
@@ -442,7 +442,7 @@ export default function App() {
         <div className="flex items-center gap-2">
           <SearchBar onSearch={handleSearch} className="hidden sm:flex" />
           <Select value={currency} onValueChange={changeCurrency}>
-            <SelectTrigger className="w-[130px] bg-[#1a1a2e] border-purple-500/20 h-9 text-xs">
+            <SelectTrigger className="w-[130px] liquid-glass border-transparent h-9 text-xs">
               <SelectValue>
                 <span className="flex items-center gap-1.5">
                   <img src={`https://flagcdn.com/16x12/${CURRENCIES[currency]?.flagCode}.png`} alt={currency} className="w-4 h-3 object-cover rounded-sm" />
@@ -450,7 +450,7 @@ export default function App() {
                 </span>
               </SelectValue>
             </SelectTrigger>
-            <SelectContent className="bg-[#12121f] border-purple-500/20">{Object.entries(CURRENCIES).map(([k,v]) => <SelectItem key={k} value={k}><span className="flex items-center gap-2"><img src={`https://flagcdn.com/16x12/${v.flagCode}.png`} alt={k} className="w-4 h-3 object-cover rounded-sm" /> {v.symbol} {k} - {v.name}</span></SelectItem>)}</SelectContent>
+            <SelectContent className="liquid-glass border-transparent">{Object.entries(CURRENCIES).map(([k,v]) => <SelectItem key={k} value={k}><span className="flex items-center gap-2"><img src={`https://flagcdn.com/16x12/${v.flagCode}.png`} alt={k} className="w-4 h-3 object-cover rounded-sm" /> {v.symbol} {k} - {v.name}</span></SelectItem>)}</SelectContent>
           </Select>
           <button onClick={() => navigate('cart')} className="relative p-2 hover:bg-purple-500/20 rounded-lg">
             <ShoppingCart className="w-5 h-5 text-gray-300" />
@@ -465,7 +465,7 @@ export default function App() {
           <button className="md:hidden p-2" onClick={() => setMobileMenu(!mobileMenu)}><Menu className="w-5 h-5 text-gray-300" /></button>
         </div>
       </div>
-      {mobileMenu && <nav className="md:hidden mt-3 py-3 border-t border-purple-500/20 flex flex-col gap-2 animate-slide-up">
+      {mobileMenu && <nav className="md:hidden mt-3 py-3 border-t border-transparent liquid-glass rounded-xl flex flex-col gap-2 animate-slide-up">
         <button onClick={() => navigate('home')} className="text-right text-gray-300 hover:text-purple-400 py-1">الرئيسية</button>
         {categories.map(c => <button key={c.id} onClick={() => { navigate('category',c.id); setMobileMenu(false); }} className="text-right text-gray-300 hover:text-purple-400 py-1">{c.name}</button>)}
         {user?.role === 'admin' && <button onClick={() => navigate('admin')} className="text-right text-purple-400 py-1 font-medium">لوحة التحكم</button>}
@@ -513,7 +513,7 @@ export default function App() {
       
       {!showSearchResults && categories.length > 0 && <section className="mb-10"><h2 className="text-2xl font-bold mb-6 flex items-center gap-2"><FolderOpen className="w-6 h-6 text-purple-400" /> الأقسام</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">{categories.map(c => (
-          <Card key={c.id} className="group product-glow bg-[#12121f] border border-purple-500/10 hover:border-purple-500/40 transition-all duration-300 cursor-pointer overflow-hidden" onClick={() => navigate('category',c.id)}>
+          <Card key={c.id} className="group product-glow bg-[#12121f] border border-transparent hover:border-transparent transition-all duration-300 cursor-pointer overflow-hidden" onClick={() => navigate('category',c.id)}>
             <div className="h-28 overflow-hidden">{c.image ? <img src={c.image} alt={c.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" /> : <div className="w-full h-full bg-gradient-to-br from-purple-900/30 to-cyan-900/30 flex items-center justify-center"><Gamepad2 className="w-10 h-10 text-purple-500/40" /></div>}</div>
             <CardContent className="p-3 text-center"><h3 className="font-bold text-sm group-hover:text-purple-400 transition-colors">{c.name}</h3><p className="text-xs text-gray-500 mt-1">{c.productCount||0} منتج</p></CardContent>
           </Card>))}</div></section>}
@@ -1321,7 +1321,7 @@ export default function App() {
     </div>);
   };
 
-  const Footer = () => (<footer className="border-t border-purple-500/10 mt-16 py-8"><div className="container mx-auto px-4"><div className="flex flex-col md:flex-row items-center justify-between gap-4">
+  const Footer = () => (<footer className="border-t border-transparent mt-16 py-8"><div className="container mx-auto px-4"><div className="flex flex-col md:flex-row items-center justify-between gap-4 liquid-glass rounded-2xl px-5 py-4">
     <div className="flex items-center gap-2">{settings.logo ? <img src={settings.logo} alt="" className="h-6" /> : <Zap className="w-5 h-5 text-purple-500" />}<span className="font-bold text-gray-400">{settings.siteName||'FAST STORE'}</span></div>
     <div className="flex items-center gap-4">
       {settings.whatsapp&&<a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-green-400"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp" className="w-5 h-5" /></a>}

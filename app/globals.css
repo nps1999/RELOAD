@@ -152,6 +152,20 @@
   border: 1px solid rgb(var(--theme-primary) / 0.15);
 }
 
+.liquid-glass {
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgb(var(--theme-secondary) / 0.18), transparent 55%),
+    radial-gradient(110% 120% at 100% 100%, rgb(var(--theme-primary) / 0.16), transparent 60%),
+    linear-gradient(135deg, rgb(var(--theme-bg-hover) / 0.78), rgb(var(--theme-bg-card) / 0.74));
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgb(var(--theme-primary) / 0.12);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 18px 45px -30px rgb(0 0 0 / 0.85),
+    0 0 28px rgb(var(--theme-secondary) / 0.12);
+}
+
 .gradient-border {
   position: relative;
   background: linear-gradient(135deg, rgb(var(--theme-primary) / 0.1), rgb(var(--theme-secondary) / 0.1));
@@ -171,8 +185,8 @@
 .animate-shimmer { background: linear-gradient(90deg, transparent, rgb(var(--theme-primary) / 0.1), transparent); background-size: 200% 100%; animation: shimmer 2s infinite; }
 .animate-slide-up { animation: slideUp 0.5s ease-out; }
 .animate-fade-in { animation: fadeIn 0.3s ease-out; }
-.product-glow { box-shadow: 0 0 0 1px rgb(var(--theme-primary) / 0.12), 0 18px 40px -22px rgb(var(--theme-primary) / 0.55); }
-.product-glow:hover { box-shadow: 0 0 0 1px rgb(var(--theme-primary) / 0.35), 0 24px 55px -24px rgb(var(--theme-primary) / 0.8), 0 0 35px rgb(var(--theme-secondary) / 0.24); }
-.contact-chip { background: linear-gradient(135deg, rgb(var(--theme-bg-card) / 0.92), rgb(var(--theme-bg-hover) / 0.8)); border: 1px solid rgb(var(--theme-primary) / 0.18); }
+.product-glow { box-shadow: 0 18px 40px -22px rgb(var(--theme-primary) / 0.45), 0 0 25px rgb(var(--theme-secondary) / 0.08); }
+.product-glow:hover { box-shadow: 0 24px 55px -24px rgb(var(--theme-primary) / 0.68), 0 0 35px rgb(var(--theme-secondary) / 0.22); }
+.contact-chip { background: linear-gradient(135deg, rgb(var(--theme-bg-card) / 0.92), rgb(var(--theme-bg-hover) / 0.8)); border: 1px solid rgb(var(--theme-primary) / 0.1); }
 
 html { scroll-behavior: smooth; }
