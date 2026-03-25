@@ -21,7 +21,7 @@ import {
   Gamepad2, Zap, Crown, Clock, Mail, Phone, Send,
   Menu, Home, Loader2, CheckCircle, Truck,
   Upload, MessageCircle, DollarSign, Lock, UserCog, MessageSquare,
-  AlertCircle, XCircle, CreditCard, AlertTriangle
+  AlertCircle, XCircle, CreditCard, AlertTriangle, Globe
 } from 'lucide-react';
 
 const CURRENCIES = {
@@ -103,7 +103,7 @@ function SearchBar({ onSearch, className = "" }) {
   };
   
   return (
-    <div className={`flex items-center bg-[#1a1a2e] rounded-lg border border-purple-500/20 px-3 py-1.5 ${className}`}>
+    <div className={`flex items-center liquid-glass rounded-lg border border-transparent px-3 py-1.5 ${className}`}>
       <Search className="w-4 h-4 text-gray-400 ml-2" />
       <input 
         type="text" 
@@ -217,7 +217,7 @@ function ReviewsCarousel({ reviews }) {
 function ProductCard({ product, onView, onAddToCart, formatPrice }) {
   const fp = product.discount > 0 ? product.price * (1 - product.discount / 100) : product.price;
   return (
-    <Card className="group bg-[#12121f] border-purple-500/10 hover:border-purple-500/40 transition-all duration-500 overflow-hidden hover:shadow-[0_0_30px_rgba(139,92,246,0.15)] cursor-pointer animate-fade-in" onClick={() => onView(product.id)}>
+    <Card className="group product-glow bg-[#12121f] border border-transparent hover:border-transparent transition-all duration-500 overflow-hidden cursor-pointer animate-fade-in" onClick={() => onView(product.id)}>
       <div className="relative overflow-hidden h-48">
         {product.image ? <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
         : <div className="w-full h-full bg-gradient-to-br from-purple-900/40 to-cyan-900/40 flex items-center justify-center"><Gamepad2 className="w-12 h-12 text-purple-400/50" /></div>}
@@ -400,58 +400,6 @@ export default function App() {
     }
     if (settings.siteName) { document.title = settings.siteName + ' - متجر البطاقات الرقمية'; localStorage.setItem('siteName', settings.siteName); }
 
-    // Apply theme colors to CSS custom properties
-    const hex2rgb = (hex) => {
-      if (!hex || !hex.startsWith('#')) return null;
-      const h = hex.replace('#', '');
-      const num = parseInt(h.length === 3 ? h.split('').map(c => c+c).join('') : h, 16);
-      return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
-    };
-    const lighten = (hex, pct) => {
-      if (!hex) return null;
-      const h = hex.replace('#', '');
-      let r = parseInt(h.substring(0,2),16), g = parseInt(h.substring(2,4),16), b = parseInt(h.substring(4,6),16);
-      r = Math.min(255, Math.round(r + (255-r) * pct)); g = Math.min(255, Math.round(g + (255-g) * pct)); b = Math.min(255, Math.round(b + (255-b) * pct));
-      return `${r}, ${g}, ${b}`;
-    };
-    const darken = (hex, pct) => {
-      if (!hex) return null;
-      const h = hex.replace('#', '');
-      let r = parseInt(h.substring(0,2),16), g = parseInt(h.substring(2,4),16), b = parseInt(h.substring(4,6),16);
-      r = Math.round(r * (1-pct)); g = Math.round(g * (1-pct)); b = Math.round(b * (1-pct));
-      return `${r}, ${g}, ${b}`;
-    };
-    const root = document.documentElement;
-    if (settings.primaryColor) {
-      const p = hex2rgb(settings.primaryColor);
-      if (p) {
-        root.style.setProperty('--theme-primary', p);
-        root.style.setProperty('--theme-primary-light', lighten(settings.primaryColor, 0.25));
-        root.style.setProperty('--theme-primary-dark', darken(settings.primaryColor, 0.25));
-      }
-    }
-    if (settings.secondaryColor) {
-      const s = hex2rgb(settings.secondaryColor);
-      if (s) root.style.setProperty('--theme-secondary', s);
-    }
-    if (settings.bgColor) {
-      const bg = hex2rgb(settings.bgColor);
-      if (bg) root.style.setProperty('--theme-bg-main', bg);
-    }
-    if (settings.bgCardColor) {
-      const bgc = hex2rgb(settings.bgCardColor);
-      if (bgc) root.style.setProperty('--theme-bg-card', bgc);
-    }
-    if (settings.bgInputColor) {
-      const bgi = hex2rgb(settings.bgInputColor);
-      if (bgi) root.style.setProperty('--theme-bg-input', bgi);
-    }
-    if (settings.bgHoverColor) {
-      const bgh = hex2rgb(settings.bgHoverColor);
-      if (bgh) root.style.setProperty('--theme-bg-hover', bgh);
-    }
-    // Also update body background
-    if (settings.bgColor) document.body.style.backgroundColor = settings.bgColor;
   }, [settings]);
 
   const handleLogout = async () => { await api('/auth/logout',{method:'POST'},token).catch(()=>{}); setUser(null); setToken(''); localStorage.removeItem('token'); toast.success('تم تسجيل الخروج'); navigate('home'); };
@@ -468,7 +416,7 @@ export default function App() {
   const Header = () => {
     const [catOpen, setCatOpen] = useState(false);
     return (
-    <header className="sticky top-0 z-50 glass-card border-b border-purple-500/20">
+    <header className="sticky top-0 z-50 liquid-glass border-b border-transparent">
       <div className="container mx-auto px-4 py-3"><div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('home')}>
           {settings.logo ? <img src={settings.logo} alt="" className="h-8 w-auto" /> : <Zap className="w-8 h-8 text-purple-400" />}
@@ -480,9 +428,9 @@ export default function App() {
               <FolderOpen className="w-4 h-4" /> الأقسام <ChevronDown className="w-3 h-3" />
             </button>
             {catOpen && categories.length > 0 && (
-              <div className="absolute top-full right-0 mt-2 w-56 bg-[#12121f] border border-purple-500/20 rounded-xl shadow-2xl shadow-purple-500/10 overflow-hidden z-50 animate-fade-in" data-testid="categories-dropdown-menu">
+              <div className="absolute top-full right-0 mt-2 w-56 liquid-glass rounded-xl shadow-2xl shadow-purple-500/10 overflow-hidden z-50 animate-fade-in" data-testid="categories-dropdown-menu">
                 {categories.map(c => (
-                  <button key={c.id} onClick={() => { navigate('category',c.id); setCatOpen(false); }} className={`w-full text-right px-4 py-3 text-sm hover:bg-purple-500/10 hover:text-purple-400 transition-colors flex items-center gap-2 border-b border-purple-500/5 last:border-0 ${page==='category'&&pageId===c.id?'text-purple-400 bg-purple-500/5':'text-gray-300'}`} data-testid={`cat-item-${c.id}`}>
+                  <button key={c.id} onClick={() => { navigate('category',c.id); setCatOpen(false); }} className={`w-full text-right px-4 py-3 text-sm hover:bg-purple-500/10 hover:text-purple-400 transition-colors flex items-center gap-2 ${page==='category'&&pageId===c.id?'text-purple-400 bg-purple-500/5':'text-gray-300'}`} data-testid={`cat-item-${c.id}`}>
                     {c.image ? <img src={c.image} alt="" className="w-6 h-6 rounded object-cover" /> : <FolderOpen className="w-4 h-4 text-purple-500/50" />}
                     {c.name}
                   </button>
@@ -494,7 +442,7 @@ export default function App() {
         <div className="flex items-center gap-2">
           <SearchBar onSearch={handleSearch} className="hidden sm:flex" />
           <Select value={currency} onValueChange={changeCurrency}>
-            <SelectTrigger className="w-[130px] bg-[#1a1a2e] border-purple-500/20 h-9 text-xs">
+            <SelectTrigger className="w-[130px] liquid-glass border-transparent h-9 text-xs">
               <SelectValue>
                 <span className="flex items-center gap-1.5">
                   <img src={`https://flagcdn.com/16x12/${CURRENCIES[currency]?.flagCode}.png`} alt={currency} className="w-4 h-3 object-cover rounded-sm" />
@@ -502,7 +450,7 @@ export default function App() {
                 </span>
               </SelectValue>
             </SelectTrigger>
-            <SelectContent className="bg-[#12121f] border-purple-500/20">{Object.entries(CURRENCIES).map(([k,v]) => <SelectItem key={k} value={k}><span className="flex items-center gap-2"><img src={`https://flagcdn.com/16x12/${v.flagCode}.png`} alt={k} className="w-4 h-3 object-cover rounded-sm" /> {v.symbol} {k} - {v.name}</span></SelectItem>)}</SelectContent>
+            <SelectContent className="liquid-glass border-transparent">{Object.entries(CURRENCIES).map(([k,v]) => <SelectItem key={k} value={k}><span className="flex items-center gap-2"><img src={`https://flagcdn.com/16x12/${v.flagCode}.png`} alt={k} className="w-4 h-3 object-cover rounded-sm" /> {v.symbol} {k} - {v.name}</span></SelectItem>)}</SelectContent>
           </Select>
           <button onClick={() => navigate('cart')} className="relative p-2 hover:bg-purple-500/20 rounded-lg">
             <ShoppingCart className="w-5 h-5 text-gray-300" />
@@ -517,7 +465,7 @@ export default function App() {
           <button className="md:hidden p-2" onClick={() => setMobileMenu(!mobileMenu)}><Menu className="w-5 h-5 text-gray-300" /></button>
         </div>
       </div>
-      {mobileMenu && <nav className="md:hidden mt-3 py-3 border-t border-purple-500/20 flex flex-col gap-2 animate-slide-up">
+      {mobileMenu && <nav className="md:hidden mt-3 py-3 border-t border-transparent liquid-glass rounded-xl flex flex-col gap-2 animate-slide-up">
         <button onClick={() => navigate('home')} className="text-right text-gray-300 hover:text-purple-400 py-1">الرئيسية</button>
         {categories.map(c => <button key={c.id} onClick={() => { navigate('category',c.id); setMobileMenu(false); }} className="text-right text-gray-300 hover:text-purple-400 py-1">{c.name}</button>)}
         {user?.role === 'admin' && <button onClick={() => navigate('admin')} className="text-right text-purple-400 py-1 font-medium">لوحة التحكم</button>}
@@ -565,7 +513,7 @@ export default function App() {
       
       {!showSearchResults && categories.length > 0 && <section className="mb-10"><h2 className="text-2xl font-bold mb-6 flex items-center gap-2"><FolderOpen className="w-6 h-6 text-purple-400" /> الأقسام</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">{categories.map(c => (
-          <Card key={c.id} className="group bg-[#12121f] border-purple-500/10 hover:border-purple-500/40 transition-all duration-300 cursor-pointer overflow-hidden hover:shadow-[0_0_20px_rgba(139,92,246,0.15)]" onClick={() => navigate('category',c.id)}>
+          <Card key={c.id} className="group product-glow bg-[#12121f] border border-transparent hover:border-transparent transition-all duration-300 cursor-pointer overflow-hidden" onClick={() => navigate('category',c.id)}>
             <div className="h-28 overflow-hidden">{c.image ? <img src={c.image} alt={c.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" /> : <div className="w-full h-full bg-gradient-to-br from-purple-900/30 to-cyan-900/30 flex items-center justify-center"><Gamepad2 className="w-10 h-10 text-purple-500/40" /></div>}</div>
             <CardContent className="p-3 text-center"><h3 className="font-bold text-sm group-hover:text-purple-400 transition-colors">{c.name}</h3><p className="text-xs text-gray-500 mt-1">{c.productCount||0} منتج</p></CardContent>
           </Card>))}</div></section>}
@@ -585,11 +533,23 @@ export default function App() {
           <AccordionTrigger className="text-right hover:text-purple-400">{f.question}</AccordionTrigger><AccordionContent className="text-gray-400">{f.answer}</AccordionContent>
         </AccordionItem>)}</Accordion></section>}
       {(settings.contactEmail||settings.whatsapp||settings.discord||settings.telegram) && <section className="mb-10"><h2 className="text-2xl font-bold mb-6 flex items-center gap-2"><Mail className="w-6 h-6 text-cyan-400" /> تواصل معنا</h2>
-        <Card className="bg-[#12121f] border-purple-500/10 p-6"><div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-          {settings.contactEmail && <a href={`mailto:${settings.contactEmail}`} className="flex items-center gap-3 text-gray-300 hover:text-purple-400"><Mail className="w-5 h-5 text-purple-400" />{settings.contactEmail}</a>}
-          {settings.whatsapp && <a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-green-400 hover:text-green-300"><MessageCircle className="w-5 h-5" /> واتساب</a>}
-          {settings.discord && <a href={settings.discord} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-indigo-400"><Gamepad2 className="w-5 h-5" /> ديسكورد</a>}
-          {settings.telegram && <a href={`https://t.me/${settings.telegram}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-blue-400"><Send className="w-5 h-5" /> تليجرام</a>}
+        <Card className="bg-[#12121f] border border-purple-500/10 p-6 md:p-8"><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {settings.contactEmail && <a href={`mailto:${settings.contactEmail}`} className="contact-chip rounded-xl p-4 flex items-center gap-3 text-gray-100 hover:-translate-y-1 transition-all">
+            <div className="w-11 h-11 rounded-lg bg-purple-500/15 flex items-center justify-center"><Mail className="w-5 h-5 text-purple-400" /></div>
+            <div><p className="text-xs text-gray-400">البريد الإلكتروني</p><p className="text-sm font-semibold break-all">{settings.contactEmail}</p></div>
+          </a>}
+          {settings.whatsapp && <a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer" className="contact-chip rounded-xl p-4 flex items-center gap-3 text-white hover:-translate-y-1 transition-all">
+            <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp" className="w-11 h-11 rounded-lg p-2 bg-white/5" />
+            <div><p className="text-xs text-gray-400">WhatsApp</p><p className="text-sm font-semibold">واتساب</p></div>
+          </a>}
+          {settings.discord && <a href={settings.discord} target="_blank" rel="noreferrer" className="contact-chip rounded-xl p-4 flex items-center gap-3 text-white hover:-translate-y-1 transition-all">
+            <img src="https://cdn.simpleicons.org/discord/5865F2" alt="Discord" className="w-11 h-11 rounded-lg p-2 bg-white/5" />
+            <div><p className="text-xs text-gray-400">Discord</p><p className="text-sm font-semibold">ديسكورد</p></div>
+          </a>}
+          {settings.telegram && <a href={`https://t.me/${settings.telegram}`} target="_blank" rel="noreferrer" className="contact-chip rounded-xl p-4 flex items-center gap-3 text-white hover:-translate-y-1 transition-all">
+            <img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram" className="w-11 h-11 rounded-lg p-2 bg-white/5" />
+            <div><p className="text-xs text-gray-400">Telegram</p><p className="text-sm font-semibold">@{settings.telegram}</p></div>
+          </a>}
         </div></Card></section>}
     </div>);
   };
@@ -1318,17 +1278,6 @@ export default function App() {
           <div><Label>شعار الموقع (Logo)</Label><ImageUploader value={aSettings.logo||''} onChange={v => setASettings({...aSettings,logo:v})} token={token} /></div>
           <div><Label>أيقونة علامة التبويب (Favicon)</Label><ImageUploader value={aSettings.favicon||''} onChange={v => setASettings({...aSettings,favicon:v})} token={token} /></div>
           <div><Label>صورة معاينة الرابط (OG Image)</Label><ImageUploader value={aSettings.ogImage||''} onChange={v => setASettings({...aSettings,ogImage:v})} token={token} /></div>
-          <Separator className="bg-purple-500/20" />
-          <h3 className="font-bold text-lg flex items-center gap-2"><Tag className="w-5 h-5" /> ألوان الموقع</h3>
-          <p className="text-sm text-gray-400 -mt-4">تحكم كامل بجميع ألوان الموقع - التغييرات تُطبّق فوراً عند الحفظ</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><Label>اللون الأساسي</Label><div className="flex items-center gap-2 mt-1"><input type="color" value={aSettings.primaryColor||'#8b5cf6'} onChange={e => setASettings({...aSettings,primaryColor:e.target.value})} className="w-10 h-10 rounded cursor-pointer border-0" data-testid="color-primary" /><Input value={aSettings.primaryColor||'#8b5cf6'} onChange={e => setASettings({...aSettings,primaryColor:e.target.value})} className="bg-[#0a0a15] border-purple-500/20" placeholder="#8b5cf6" /></div><p className="text-xs text-gray-500 mt-1">الأزرار والنصوص والتأثيرات والحدود</p></div>
-            <div><Label>اللون الثانوي</Label><div className="flex items-center gap-2 mt-1"><input type="color" value={aSettings.secondaryColor||'#22d3ee'} onChange={e => setASettings({...aSettings,secondaryColor:e.target.value})} className="w-10 h-10 rounded cursor-pointer border-0" data-testid="color-secondary" /><Input value={aSettings.secondaryColor||'#22d3ee'} onChange={e => setASettings({...aSettings,secondaryColor:e.target.value})} className="bg-[#0a0a15] border-purple-500/20" placeholder="#22d3ee" /></div><p className="text-xs text-gray-500 mt-1">العناوين الفرعية وعناصر التمييز</p></div>
-            <div><Label>لون الخلفية الرئيسي</Label><div className="flex items-center gap-2 mt-1"><input type="color" value={aSettings.bgColor||'#09090b'} onChange={e => setASettings({...aSettings,bgColor:e.target.value})} className="w-10 h-10 rounded cursor-pointer border-0" data-testid="color-bg" /><Input value={aSettings.bgColor||'#09090b'} onChange={e => setASettings({...aSettings,bgColor:e.target.value})} className="bg-[#0a0a15] border-purple-500/20" placeholder="#09090b" /></div><p className="text-xs text-gray-500 mt-1">خلفية الصفحة بالكامل</p></div>
-            <div><Label>لون خلفية البطاقات</Label><div className="flex items-center gap-2 mt-1"><input type="color" value={aSettings.bgCardColor||'#12121f'} onChange={e => setASettings({...aSettings,bgCardColor:e.target.value})} className="w-10 h-10 rounded cursor-pointer border-0" data-testid="color-bg-card" /><Input value={aSettings.bgCardColor||'#12121f'} onChange={e => setASettings({...aSettings,bgCardColor:e.target.value})} className="bg-[#0a0a15] border-purple-500/20" placeholder="#12121f" /></div><p className="text-xs text-gray-500 mt-1">خلفية الكروت والمنتجات والأقسام</p></div>
-            <div><Label>لون خلفية الحقول</Label><div className="flex items-center gap-2 mt-1"><input type="color" value={aSettings.bgInputColor||'#0a0a15'} onChange={e => setASettings({...aSettings,bgInputColor:e.target.value})} className="w-10 h-10 rounded cursor-pointer border-0" data-testid="color-bg-input" /><Input value={aSettings.bgInputColor||'#0a0a15'} onChange={e => setASettings({...aSettings,bgInputColor:e.target.value})} className="bg-[#0a0a15] border-purple-500/20" placeholder="#0a0a15" /></div><p className="text-xs text-gray-500 mt-1">حقول الإدخال والقوائم المنسدلة</p></div>
-            <div><Label>لون الشريط العلوي/القوائم</Label><div className="flex items-center gap-2 mt-1"><input type="color" value={aSettings.bgHoverColor||'#1a1a2e'} onChange={e => setASettings({...aSettings,bgHoverColor:e.target.value})} className="w-10 h-10 rounded cursor-pointer border-0" data-testid="color-bg-hover" /><Input value={aSettings.bgHoverColor||'#1a1a2e'} onChange={e => setASettings({...aSettings,bgHoverColor:e.target.value})} className="bg-[#0a0a15] border-purple-500/20" placeholder="#1a1a2e" /></div><p className="text-xs text-gray-500 mt-1">الشريط العلوي والعناصر الشفافة</p></div>
-          </div>
           <Separator className="bg-purple-500/20" /><h3 className="font-bold">وسائل التواصل</h3>
           <div><Label>البريد</Label><Input value={aSettings.contactEmail||''} onChange={e => setASettings({...aSettings,contactEmail:e.target.value})} className="bg-[#0a0a15] border-purple-500/20 mt-1" /></div>
           <div><Label>الهاتف</Label><Input value={aSettings.contactPhone||''} onChange={e => setASettings({...aSettings,contactPhone:e.target.value})} className="bg-[#0a0a15] border-purple-500/20 mt-1" /></div>
@@ -1372,14 +1321,17 @@ export default function App() {
     </div>);
   };
 
-  const Footer = () => (<footer className="border-t border-purple-500/10 mt-16 py-8"><div className="container mx-auto px-4"><div className="flex flex-col md:flex-row items-center justify-between gap-4">
+  const Footer = () => (<footer className="border-t border-transparent mt-16 py-8"><div className="container mx-auto px-4"><div className="flex flex-col md:flex-row items-center justify-between gap-4 liquid-glass rounded-2xl px-5 py-4">
     <div className="flex items-center gap-2">{settings.logo ? <img src={settings.logo} alt="" className="h-6" /> : <Zap className="w-5 h-5 text-purple-500" />}<span className="font-bold text-gray-400">{settings.siteName||'FAST STORE'}</span></div>
     <div className="flex items-center gap-4">
-      {settings.whatsapp&&<a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-green-400"><MessageCircle className="w-5 h-5" /></a>}
-      {settings.discord&&<a href={settings.discord} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-indigo-400"><Gamepad2 className="w-5 h-5" /></a>}
-      {settings.telegram&&<a href={`https://t.me/${settings.telegram}`} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-blue-400"><Send className="w-5 h-5" /></a>}
+      {settings.whatsapp&&<a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-green-400"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp" className="w-5 h-5" /></a>}
+      {settings.discord&&<a href={settings.discord} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-indigo-400"><img src="https://cdn.simpleicons.org/discord/5865F2" alt="Discord" className="w-5 h-5" /></a>}
+      {settings.telegram&&<a href={`https://t.me/${settings.telegram}`} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-blue-400"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram" className="w-5 h-5" /></a>}
     </div>
-    <p className="text-gray-500 text-sm">{settings.footerText||'جميع الحقوق محفوظة'} &copy; {new Date().getFullYear()}</p>
+    <div className="text-center md:text-left">
+      <p className="text-gray-500 text-sm">{settings.footerText||'جميع الحقوق محفوظة'} &copy; {new Date().getFullYear()}</p>
+      <p className="text-sm text-emerald-400 mt-1 flex items-center gap-1 justify-center md:justify-start"><Globe className="w-4 h-4" /> صنع بـ 💚 للاعبين العرب</p>
+    </div>
   </div></div></footer>);
 
   return (<div className="min-h-screen"><Toaster theme="dark" position="top-center" richColors />

@@ -886,8 +886,6 @@ async function handleSettings(path, method, request, db) {
     if (!settings) {
       settings = {
         id: 'main', siteName: 'FAST STORE', logo: '', favicon: '', ogImage: '',
-        primaryColor: '#8b5cf6', secondaryColor: '#22d3ee',
-        bgColor: '#09090b', bgCardColor: '#12121f', bgInputColor: '#0a0a15', bgHoverColor: '#1a1a2e',
         contactEmail: '', contactPhone: '', whatsapp: '', discord: '', telegram: '',
         heroTitle: '', heroSubtitle: '', footerText: 'جميع الحقوق محفوظة',
         currencies: ['USD', 'SAR', 'KWD', 'AED', 'BHD', 'QAR', 'OMR'], defaultCurrency: 'USD'
@@ -901,7 +899,7 @@ async function handleSettings(path, method, request, db) {
     if (!user || user.role !== 'admin') return res({ error: 'غير مصرح' }, 403);
     const body = await request.json();
     const updates = {};
-    ['siteName', 'logo', 'favicon', 'ogImage', 'primaryColor', 'secondaryColor', 'bgColor', 'bgCardColor', 'bgInputColor', 'bgHoverColor', 'contactEmail', 'contactPhone', 'whatsapp', 'discord', 'telegram', 'heroTitle', 'heroSubtitle', 'footerText', 'currencies', 'defaultCurrency'].forEach(f => {
+    ['siteName', 'logo', 'favicon', 'ogImage', 'contactEmail', 'contactPhone', 'whatsapp', 'discord', 'telegram', 'heroTitle', 'heroSubtitle', 'footerText', 'currencies', 'defaultCurrency'].forEach(f => {
       if (body[f] !== undefined) updates[f] = body[f];
     });
     await db.collection('settings').updateOne({ id: 'main' }, { $set: updates }, { upsert: true });
